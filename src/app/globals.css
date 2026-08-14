@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode - Pure White Background with Medical Navy Text */
+    --background: 0 0% 100%;
+    --foreground: 215 50% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 6%;
+    --primary: 185 85% 38%; /* Deep Medical Teal */
+    --primary-foreground: 185 10% 98%;
+    --secondary: 215 25% 95%;
+    --secondary-foreground: 215 50% 6%;
+    --muted: 215 25% 96%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 190 90% 45%; /* Medical Cyan */
+    --accent-foreground: 215 50% 6%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 25% 90%;
+    --input: 215 25% 90%;
+    --ring: 185 85% 38%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* Medical Dark Navy & Teal Theme (Original) */
+    --background: 215 50% 6%;
+    --foreground: 210 20% 98%;
+    --card: 215 40% 9%;
+    --card-foreground: 210 20% 98%;
+    --popover: 215 50% 6%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 185 85% 38%;
+    --primary-foreground: 185 10% 10%;
+    --secondary: 215 25% 15%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 25% 12%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 190 90% 45%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 25% 16%;
+    --input: 215 25% 16%;
+    --ring: 185 85% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body transition-colors duration-300;
+    background-image: radial-gradient(circle at 50% -20%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 0% 100%, hsl(var(--accent) / 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+  
+  .dark body {
+    background-image: radial-gradient(circle at 50% -20%, hsl(var(--primary) / 0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 0% 100%, hsl(var(--accent) / 0.08) 0%, transparent 40%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
+  }
+}
+
+.glass-panel {
+  @apply bg-card/80 backdrop-blur-xl border border-border shadow-2xl;
+}
+
+.medical-gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+}
+
+.heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.1); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
