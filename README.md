@@ -1,5 +1,5 @@
 # SwasthyaAI: Agentic AI Healthcare Traffic Controller
-
+Open :https://swasthya-ai-sigma.vercel.app/
 SwasthyaAI is a premium, intelligent healthcare navigation platform designed to provide instant symptom-based triage, multimodal AI guidance, and smart clinical routing. Built for the modern citizen, it transforms complex medical data into actionable insights within 60 seconds.
 
 ## 🚀 Key Features
